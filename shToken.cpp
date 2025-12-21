@@ -19,9 +19,7 @@ shToken::shToken()
 	stackHead->next = stackTail;
 	stackTail->next = stackTail;
 
-	lcReferTable = NULL;
-
-	source = new WCHAR[3000000];
+	lcReferTable = NULL;	
 }
 
 int shToken::_getChar()
@@ -31,7 +29,7 @@ int shToken::_getChar()
 
 void shToken::setSource(WCHAR* s)
 {
-	StrCpyW(source, s);
+	source = s;
 }
 
 int shToken::getToken()

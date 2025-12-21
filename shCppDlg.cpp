@@ -118,15 +118,17 @@ BOOL CshCppDlg::OnInitDialog()
 		return TRUE;
 
 	CFile fi;
-	if (0 == fi.Open(fname, CFile::modeRead | CFile::typeUnicode))
+	if (0 != fi.Open(fname, CFile::modeRead | CFile::typeUnicode))
 	{
-		CString data;
-		data.Format(L"%s 파일이 잘 열리지 않습니다", fname);
-		exit(0);
-	}
+		size_t wcharCount = (size_t)(fi.GetLength() / sizeof(WCHAR));
 
-	fi.Read(expr.tok.source, 100000);
-	fi.Close();
+		expr.tok.source = new WCHAR[wcharCount + 1];
+		fi.Read(expr.tok.source, fi.GetLength());
+
+		expr.tok.source[wcharCount] = L'\0';
+
+		fi.Close();
+	}
 
 	m_ctrEdit.SetWindowText(expr.tok.source);
 	m_ctrEdit.UpdateData(TRUE);
@@ -198,8 +200,13 @@ void CshCppDlg::OnBnClickedRun()
 		CFile fi;
 		if (0 != fi.Open(pathName, CFile::modeRead | CFile::typeUnicode))
 		{
-			memset(expr.tok.source, 0, 3000000);
-			fi.Read(expr.tok.source, 3000000);
+			size_t wcharCount = (size_t)(fi.GetLength() / sizeof(WCHAR));
+
+			expr.tok.source = new WCHAR[wcharCount + 1];
+			fi.Read(expr.tok.source, fi.GetLength());
+			
+			expr.tok.source[wcharCount] = L'\0';
+
 			fi.Close();
 		}
 

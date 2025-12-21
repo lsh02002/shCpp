@@ -2830,8 +2830,7 @@ CString shExpr::iterationStat()
 			//CString reverse;
 			//reverse.Format(L"( %s )==0", condition.GetString());
 
-			if (StrCmpW(tok.curToken, L";") == 0)
-				match(tok.lookahead);
+			match(tok.lookahead);
 			
 			double add10;
 			CString add = expr(&add10);			
@@ -3949,3 +3948,4 @@ CString shExpr::addTempVariable(CString prefix)
 
 	return s;
 }
+ 
